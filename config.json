@@ -1,0 +1,6 @@
+{
+  "v": 1,
+  "ramadan": { "1448": { "*": "2027-02-08" } },
+  "killSwitch": { "notifications": false },
+  "minVersion": "1.0.0"
+}
