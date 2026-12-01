@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds the Qindeel landing page in every language from src/i18n/<lang>.json.
+"""Builds the Adwam landing page in every language from src/i18n/<lang>.json.
 
     python3 build.py
 
@@ -21,12 +21,16 @@ LANGS = {  # code: (folder, switcher label, full name, og locale)
     "uk": ("uk/", "UK", "Українська", "uk_UA"),
 }
 
+# The Adwam mark: five prayer segments around a flame (same geometry as the app icon).
 LANTERN = (
-    '<svg class="lantern" width="{w}" height="{h}" viewBox="0 0 26 34" fill="none" aria-hidden="true">'
-    '<circle cx="13" cy="3.5" r="2.2" stroke="#F2B544" stroke-width="1.6"/>'
-    '<path d="M6 10c0-2.5 3-4 7-4s7 1.5 7 4" stroke="#F2B544" stroke-width="1.6"/>'
-    '<path d="M5 10h16l2 6-2 12H5L3 16l2-6Z" stroke="#F2B544" stroke-width="1.6" stroke-linejoin="round"/>'
-    '<ellipse cx="13" cy="19" rx="3" ry="5" fill="#F2B544"/><path d="M7 28h12v3H7z" fill="#F2B544"/></svg>'
+    '<svg class="lantern" width="{w}" height="{w}" viewBox="0 0 1024 1024" fill="none" aria-hidden="true">'
+    '<path d="M558.9 215.7 A300 300 0 0 1 779.3 375.8" stroke="#2F9C8C" stroke-width="64" stroke-linecap="round"/>'
+    '<path d="M808.3 465.1 A300 300 0 0 1 724.1 724.1" stroke="#2F9C8C" stroke-width="64" stroke-linecap="round"/>'
+    '<path d="M648.2 779.3 A300 300 0 0 1 375.8 779.3" stroke="#2F9C8C" stroke-width="64" stroke-linecap="round"/>'
+    '<path d="M299.9 724.1 A300 300 0 0 1 215.7 465.1" stroke="#2F9C8C" stroke-width="64" stroke-linecap="round"/>'
+    '<path d="M244.7 375.8 A300 300 0 0 1 465.1 215.7" stroke="#F2B544" stroke-width="64" stroke-linecap="round"/>'
+    '<path transform="translate(512 555) scale(1.15)" d="M0 -150 C38 -92 80 -52 80 8 A80 80 0 0 1 -80 8 C-80 -52 -38 -92 0 -150 Z" fill="#F2B544"/>'
+    '<path transform="translate(512 600) scale(.55)" d="M0 -150 C38 -92 80 -52 80 8 A80 80 0 0 1 -80 8 C-80 -52 -38 -92 0 -150 Z" fill="#FFF3D6"/></svg>'
 )
 CHECK = (
     '<svg width="22" height="22" viewBox="0 0 22 22" fill="none" aria-hidden="true"><circle cx="11" cy="11" r="10" fill="#F2B544"/>'
@@ -59,10 +63,10 @@ def arc(t, rtl):
         if i < 2:
             dot, col = f'<circle cx="{x}" cy="{y}" r="9" fill="#F2B544"/>', "#EEF0F4"
         elif i == 2:
-            dot = f'<circle cx="{x}" cy="{y}" r="15" fill="#0F1420" stroke="#F2B544" stroke-width="2.5"/><circle cx="{x}" cy="{y}" r="6" fill="#F2B544"/>'
+            dot = f'<circle cx="{x}" cy="{y}" r="15" fill="#0C1715" stroke="#F2B544" stroke-width="2.5"/><circle cx="{x}" cy="{y}" r="6" fill="#F2B544"/>'
             col = "#F2B544"
         else:
-            dot, col = f'<circle cx="{x}" cy="{y}" r="9" fill="#0F1420" stroke="#6F788A" stroke-width="2"/>', "#AEB5C2"
+            dot, col = f'<circle cx="{x}" cy="{y}" r="9" fill="#0C1715" stroke="#6C7D77" stroke-width="2"/>', "#ABBAB4"
         out.append(
             f'{dot}<text x="{x}" y="{ly}" fill="{col}" font-size="19" font-weight="700">{e(t["prayers"][i])}</text>'
             f'<text class="part" x="{x}" y="282" fill="#8A93A5" font-size="15">{e(t["dayparts"][i])}</text>'
@@ -108,8 +112,8 @@ def page(lang, t):
         {
             "@context": "https://schema.org",
             "@type": "MobileApplication",
-            "name": "Qindeel",
-            "alternateName": ["قنديل", "Qindeel: Salah & Qada Tracker"],
+            "name": "Adwam",
+            "alternateName": ["أدوم", "Adwam: Prayer & Qada Tracker"],
             "operatingSystem": "Android",
             "applicationCategory": "LifestyleApplication",
             "description": t["meta_desc"],
@@ -161,9 +165,9 @@ def page(lang, t):
 <meta name="description" content="{e(t["meta_desc"])}">
 <link rel="canonical" href="{url(lang)}">
 {alternates}
-<meta name="theme-color" content="#0F1420">
+<meta name="theme-color" content="#0C1715">
 <meta property="og:type" content="website">
-<meta property="og:site_name" content="Qindeel">
+<meta property="og:site_name" content="Adwam">
 <meta property="og:title" content="{e(t["meta_title"])}">
 <meta property="og:description" content="{e(t["meta_desc"])}">
 <meta property="og:url" content="{url(lang)}">
