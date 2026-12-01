@@ -13,7 +13,7 @@ from html import escape as e
 from pathlib import Path
 
 ROOT = Path(__file__).parent
-SITE = "https://yondaime0.github.io/qindeel-site"  # change when the site moves to its own domain
+SITE = "https://yondaime0.github.io/adwam-site"  # change when the site moves to its own domain
 PLAY = "https://play.google.com/store/apps/details?id=com.yondaime.qindeel"
 LANGS = {  # code: (folder, switcher label, full name, og locale)
     "en": ("", "EN", "English", "en_US"),
